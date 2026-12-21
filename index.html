@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Daypath — a calendar you can walk through</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
+    </script>
+    <script src="https://accounts.google.com/gsi/client" defer></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <div id="scene" aria-label="A 3D path through the day, with appointments arranged along it"></div>
+
+      <header class="topbar">
+        <div class="brand">daypath</div>
+        <button class="connect-button" id="connect-calendar" type="button">Connect Google Calendar</button>
+        <button class="icon-button" id="sound-toggle" title="Toggle ambient sound" aria-label="Toggle ambient sound">· · ·</button>
+      </header>
+
+      <section class="day-heading" aria-live="polite">
+        <div class="date-row">
+          <h1 id="date-title">Saturday 26th December<br><span class="date-year">2026</span></h1>
+        </div>
+        <p id="day-subtitle">A path through the things you have planned.</p>
+      </section>
+
+      <div class="event-labels" id="event-labels" aria-label="Events along the path"></div>
+
+      <aside class="all-day-note" id="all-day-note">
+        <span class="membrane-icon" aria-hidden="true"></span>
+        <span><small>ALL DAY</small><span class="all-day-event-list" id="all-day-events"></span></span>
+      </aside>
+
+      <footer class="bottom-bar">
+        <div class="day-progress">
+          <span id="event-count">3 things today</span>
+          <div class="walk-controls" aria-label="Appointment and day navigation">
+            <button class="walk-button" id="walk-back" type="button" aria-label="Walk back one appointment or day" title="Walk back">↓</button>
+            <button class="walk-button" id="walk-forward" type="button" aria-label="Walk forward one appointment or day" title="Walk forward">↑</button>
+          </div>
+        </div>
+        <button class="restore-hidden" id="restore-hidden" type="button" hidden>Restore hidden</button>
+        <div class="day-menu" id="day-menu" role="menu" aria-label="Jump to a day" hidden></div>
+        <div class="navigation-controls" aria-label="Day navigation">
+          <button class="next-button load-next-button" id="load-next-seven" type="button" hidden>Load next 7 days</button>
+          <button class="next-button" id="nav-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="day-menu">Jump to a day <span aria-hidden="true">⌄</span></button>
+        </div>
+      </footer>
+
+      <div class="event-context-menu" id="event-context-menu" role="menu" aria-label="Appointment options" hidden>
+        <button id="hide-event-button" type="button" role="menuitem">Hide</button>
+      </div>
+
+      <div class="toast" id="toast" role="status"></div>
+      <noscript>This little 3D sketch needs JavaScript enabled in your browser.</noscript>
+    </main>
+  </body>
+</html>
