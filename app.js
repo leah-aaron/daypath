@@ -33,9 +33,9 @@ let days = [
     subtitle: 'A path through the things you have planned.',
     allDayEvents: ['Take the day as it comes'],
     events: [
-      { time: '09:00 — 10:00', title: 'Coffee with Maeve', detail: 'A slow start', color: '#d7bd8b', progress: .22, side: -1 },
-      { time: '12:30 — 13:15', title: 'Walk by the water', detail: 'Take a little air', color: '#a6c6b0', progress: .52, side: 1 },
-      { time: '18:00 — 19:30', title: 'Make something good', detail: 'Evening, unhurried', color: '#c0b2d2', progress: .83, side: -1 },
+      { time: '09:00 — 10:00', title: 'Coffee with friends', detail: 'Coffee shop · Heaton Moor, Stockport', color: '#d7bd8b', progress: .22, side: -1 },
+      { time: '12:30 — 13:15', title: 'Meeting with Tom', detail: 'Microsoft Teams · Meeting link', color: '#a6c6b0', progress: .52, side: 1 },
+      { time: '18:00', title: 'Evening Seminar', detail: 'The University of Salford', color: '#c0b2d2', progress: .83, side: -1 },
     ],
   },
   {
