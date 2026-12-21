@@ -358,6 +358,7 @@ function updateLabels() {
   const nextStop = nextStops[0];
   labelRecords.forEach((record) => {
     const { element, connector, point, markerPoint } = record;
+    const aheadIndex = nextStops.indexOf(record);
     const projected = point.clone().project(camera);
     const x = (projected.x * .5 + .5) * width;
     const y = (-projected.y * .5 + .5) * height;
@@ -369,16 +370,21 @@ function updateLabels() {
       : side > 0
         ? THREE.MathUtils.clamp(x, 16, width - cardWidth - 16)
         : THREE.MathUtils.clamp(x, cardWidth / 2 + 16, width - cardWidth / 2 - 16);
+    // Lift cards farther down the path so the following appointment's time
+    // remains visible above the focused card, like a clearer street horizon.
+    const peekLift = aheadIndex > 0
+      ? Math.min(90, aheadIndex * (width < 700 ? 38 : 54))
+      : 0;
+    const cardY = y - peekLift;
     element.style.left = `${safeX}px`;
-    element.style.top = `${y}px`;
+    element.style.top = `${cardY}px`;
     const markerProjected = markerPoint.clone().project(camera);
     const markerX = (markerProjected.x * .5 + .5) * width;
     const markerY = (-markerProjected.y * .5 + .5) * height;
     connector.setAttribute('x1', String(markerX));
     connector.setAttribute('y1', String(markerY));
     connector.setAttribute('x2', String(safeX));
-    connector.setAttribute('y2', String(y));
-    const aheadIndex = nextStops.indexOf(record);
+    connector.setAttribute('y2', String(cardY));
     const distance = aheadIndex >= 0 ? aheadIndex : nextStops.length + 1;
     const shade = Math.min(170, 34 + distance * 39);
     element.style.setProperty('--distance-scale', String(Math.max(.56, 1.15 - distance * .15)));
